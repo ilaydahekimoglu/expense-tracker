@@ -1,19 +1,43 @@
-# Gider Takip Uygulaması
+# Expense Tracker
 
-Java ile geliştirdiğim, günlük harcamaları kategoriye göre kaydeden ve takip eden konsol uygulaması.
+A console application built with Java that records daily expenses by category and tracks spending.
 
-## Özellikler (planlanan)
+## Features
 
-- Harcama ekleme, listeleme, güncelleme ve silme
-- Kategoriye göre filtreleme
-- Aylık toplam harcama raporu
-- PostgreSQL veritabanı desteği
+- [x] `Expense` model with encapsulation (private fields, getters/setters)
+- [x] `Category` enum (FOOD, TRANSPORTATION, BILLS, ENTERTAINMENT, OTHER)
+- [x] Custom exceptions: `InvalidAmountException`, `ExpenseNotFoundException`
+- [x] Amount validation
+- [ ] Add, list, update and delete expenses
+- [ ] Filter expenses by category
+- [ ] Monthly spending report
+- [ ] PostgreSQL database support (JDBC)
 
-## Kullanılan Teknolojiler
+## Technologies
 
 - Java 21
 - Maven
 
-## Durum
+## Project Structure
 
-Geliştirme aşamasında.
+```
+src/main/java/com/ilayda/expensetracker/
+├── App.java
+├── Category.java
+├── Expense.java
+├── InvalidAmountException.java
+└── ExpenseNotFoundException.java
+```
+
+## How to Run
+
+```bash
+git clone git@github.com:ilaydahekimoglu/expense-tracker.git
+cd expense-tracker
+mvn compile
+java -cp target/classes com.ilayda.expensetracker.App
+```
+
+## Status
+
+Work in progress. Currently learning and applying exception handling and collections.
