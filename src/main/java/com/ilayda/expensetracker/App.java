@@ -30,7 +30,19 @@ public class App {
 				System.out.println(ex.getMessage());
 			}
 		}
-
+       try {
+    	   Expense e1=expenseFind(liste,1);
+    	   System.out.println(e1);
+    	   Expense e2=expenseFind(liste,2);
+    	   System.out.println(e2);
+    	   Expense e3=expenseFind(liste,4);
+    	   System.out.println(e3);
+       }
+       catch(ExpenseNotFoundException ex) {
+    	   System.out.println(ex.getMessage());
+       }
+		
+		
 	}
 
 	public static void invalidAmount(Expense expense1) throws InvalidAmountException {
@@ -38,5 +50,12 @@ public class App {
 			throw new InvalidAmountException("The amount must be greater than 0.");
 	}
 
+	public static Expense expenseFind(List<Expense> liste, int id) throws ExpenseNotFoundException {
+		for (Expense e : liste) {
+			if (e.getId() == id)
+				return e;
+		}
+		throw new ExpenseNotFoundException("Expense not found with id: " + id);
+	}
 
 }
